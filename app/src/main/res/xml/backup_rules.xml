@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+   Sample backup rules file; uncomment and customize as necessary.
+   See https://developer.android.com/guide/topics/data/autobackup
+   for details.
+   Note: This file is ignored for devices older than API 31
+   See https://developer.android.com/about/versions/12/backup-restore
+-->
+<full-backup-content>
+    <!-- Never back up the POS session: it holds year-long access/refresh tokens. -->
+    <exclude domain="file" path="datastore/session.preferences_pb" />
+    <!-- The license is bound to one terminal: restoring it elsewhere would
+         hand a new device a free activation. -->
+    <exclude domain="file" path="datastore/license.preferences_pb" />
+</full-backup-content>
